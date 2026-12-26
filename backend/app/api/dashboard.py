@@ -20,8 +20,8 @@ def get_dashboard_summary(_: dict = Depends(get_current_user)):
     row = sf.fetch_one(query) or {}
     suspicious = sf.fetch_one(
         "SELECT COUNT(*) AS suspicious_count FROM BANKING_DW.GOLD.GOLD_SUSPICIOUS_TRANSACTIONS"
-    ) or {"SUSPICIOUS_COUNT": 0}
-    row["SUSPICIOUS_TRANSACTIONS"] = suspicious.get("SUSPICIOUS_COUNT", 0)
+    ) or {"suspicious_count": 0}
+    row["suspicious_transactions"] = suspicious.get("suspicious_count", 0)
     return row
 
 
@@ -44,3 +44,4 @@ def get_payment_channel_summary(_: dict = Depends(get_current_user)):
         ORDER BY total_amount DESC
     """
     return sf.fetch_all(query)
+

@@ -1,16 +1,12 @@
 ﻿from contextlib import contextmanager
-from typing import Any, Generator
 import snowflake.connector
 from snowflake.connector import DictCursor
 from app.config import settings
-from app.core.logging import get_logger
-
-logger = get_logger(__name__)
 
 
 class SnowflakeConnector:
     @contextmanager
-    def get_connection(self) -> Generator[snowflake.connector.SnowflakeConnection, None, None]:
+    def get_connection(self):
         conn = snowflake.connector.connect(
             account=settings.SNOWFLAKE_ACCOUNT,
             user=settings.SNOWFLAKE_USER,
@@ -19,30 +15,32 @@ class SnowflakeConnector:
             database=settings.SNOWFLAKE_DATABASE,
             schema=settings.SNOWFLAKE_SCHEMA,
             role=settings.SNOWFLAKE_ROLE,
+            session_parameters={"TIMEZONE": "UTC"},
         )
         try:
             yield conn
         finally:
             conn.close()
 
-    def fetch_all(self, query: str, params: tuple | None = None) -> list[dict[str, Any]]:
+    def fetch_all(self, query: str, params: tuple | None = None) -> list[dict]:
         with self.get_connection() as conn:
             with conn.cursor(DictCursor) as cur:
                 cur.execute(query, params)
-                return cur.fetchall()
+                rows = cur.fetchall()
+                return [{k.lower(): v for k, v in row.items()} for row in rows]
 
-    def fetch_one(self, query: str, params: tuple | None = None) -> dict[str, Any] | None:
+    def fetch_one(self, query: str, params: tuple | None = None) -> dict | None:
         with self.get_connection() as conn:
             with conn.cursor(DictCursor) as cur:
                 cur.execute(query, params)
-                return cur.fetchone()
+                row = cur.fetchone()
+                return {k.lower(): v for k, v in row.items()} if row else None
 
     def execute(self, query: str, params: tuple | None = None) -> int:
         with self.get_connection() as conn:
             with conn.cursor() as cur:
                 cur.execute(query, params)
-                conn.commit()
-                return cur.rowcount or 0
+                return cur.rowcount
 
 
 sf = SnowflakeConnector()

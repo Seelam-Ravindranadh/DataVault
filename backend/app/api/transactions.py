@@ -29,7 +29,7 @@ def list_transactions(
     count_row = sf.fetch_one(
         f"SELECT COUNT(*) AS cnt FROM BANKING_DW.SILVER.SILVER_TRANSACTIONS WHERE {where_clause}",
         tuple(params),
-    ) or {"CNT": 0}
+    ) or {"cnt": 0}
 
     rows = sf.fetch_all(
         f"""
@@ -49,7 +49,7 @@ def list_transactions(
         "items": rows,
         "page": page,
         "page_size": page_size,
-        "total": count_row["CNT"],
+        "total": count_row["cnt"],
     }
 
 
@@ -62,3 +62,4 @@ def get_transaction(transaction_id: str, _: dict = Depends(get_current_user)):
     if not row:
         raise HTTPException(status_code=404, detail="Transaction not found")
     return row
+
