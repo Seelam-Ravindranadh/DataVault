@@ -25,7 +25,7 @@ def pipeline_history(_: dict = Depends(get_current_user)):
                 THEN CONCAT(DATEDIFF('second', start_time, end_time), 's')
                 ELSE '—'
             END AS duration,
-            COALESCE(records_processed, 0) AS records_processed,
+            0 AS records_processed,
             COALESCE(error_message, 'None') AS failure_message
         FROM dedup
         WHERE rn = 1
@@ -38,6 +38,7 @@ def pipeline_history(_: dict = Depends(get_current_user)):
 @router.post("/run")
 def run_pipeline(_: dict = Depends(get_current_user)):
     start_time = datetime.utcnow()
+    execution_id = f"RUN-{start_time.strftime('%Y%m%d%H%M%S')}"
     statements = [
         "USE DATABASE BANKING_DW",
         "TRUNCATE TABLE BRONZE.BRONZE_TRANSACTIONS",
@@ -138,6 +139,28 @@ def run_pipeline(_: dict = Depends(get_current_user)):
                 silver_count = cur.fetchone()[0]
                 cur.execute("SELECT COUNT(*) FROM GOLD.GOLD_SUSPICIOUS_TRANSACTIONS")
                 fraud_count = cur.fetchone()[0]
-        return {"status": "SUCCESS", "silver_transactions": silver_count, "flagged_fraud": fraud_count}
+
+                cur.execute(
+                    """
+                    INSERT INTO BANKING_DW.AUDIT.PIPELINE_EXECUTION_LOG
+                        (execution_id, pipeline_name, stage_name, start_time, end_time, status, error_message)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        execution_id,
+                        "MEDALLION_PIPELINE",
+                        "GOLD_COMPLETE",
+                        start_time,
+                        datetime.utcnow(),
+                        "COMPLETED",
+                        None,
+                    ),
+                )
+        return {
+            "status": "SUCCESS",
+            "execution_id": execution_id,
+            "silver_transactions": silver_count,
+            "flagged_fraud": fraud_count,
+        }
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Pipeline failed: {exc}")
