@@ -1,0 +1,202 @@
+[
+  {
+    "account_id": "ACC-100037",
+    "customer_id": "CUST-1001",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-05-06"
+  },
+  {
+    "account_id": "ACC-100074",
+    "customer_id": "CUST-1002",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-10-07"
+  },
+  {
+    "account_id": "ACC-100111",
+    "customer_id": "CUST-1003",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-02-17"
+  },
+  {
+    "account_id": "ACC-100148",
+    "customer_id": "CUST-1004",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-10-07"
+  },
+  {
+    "account_id": "ACC-100185",
+    "customer_id": "CUST-1005",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-01-04"
+  },
+  {
+    "account_id": "ACC-100222",
+    "customer_id": "CUST-1006",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-06-24"
+  },
+  {
+    "account_id": "ACC-100259",
+    "customer_id": "CUST-1007",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "INACTIVE",
+    "created_at": "2025-06-22"
+  },
+  {
+    "account_id": "ACC-100296",
+    "customer_id": "CUST-1008",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-06-26"
+  },
+  {
+    "account_id": "ACC-100333",
+    "customer_id": "CUST-1009",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-10-02"
+  },
+  {
+    "account_id": "ACC-100370",
+    "customer_id": "CUST-1010",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-07-05"
+  },
+  {
+    "account_id": "ACC-100407",
+    "customer_id": "CUST-1011",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-04-27"
+  },
+  {
+    "account_id": "ACC-100444",
+    "customer_id": "CUST-1012",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-02-21"
+  },
+  {
+    "account_id": "ACC-100481",
+    "customer_id": "CUST-1013",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-07-06"
+  },
+  {
+    "account_id": "ACC-100518",
+    "customer_id": "CUST-1014",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-05-17"
+  },
+  {
+    "account_id": "ACC-100555",
+    "customer_id": "CUST-1015",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-03-29"
+  },
+  {
+    "account_id": "ACC-100592",
+    "customer_id": "CUST-1016",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-07-14"
+  },
+  {
+    "account_id": "ACC-100629",
+    "customer_id": "CUST-1017",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-01-29"
+  },
+  {
+    "account_id": "ACC-100666",
+    "customer_id": "CUST-1018",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-07-25"
+  },
+  {
+    "account_id": "ACC-100703",
+    "customer_id": "CUST-1019",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "INACTIVE",
+    "created_at": "2025-10-18"
+  },
+  {
+    "account_id": "ACC-100740",
+    "customer_id": "CUST-1020",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-09-13"
+  },
+  {
+    "account_id": "ACC-100777",
+    "customer_id": "CUST-1021",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-03-13"
+  },
+  {
+    "account_id": "ACC-100814",
+    "customer_id": "CUST-1022",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-08-08"
+  },
+  {
+    "account_id": "ACC-100851",
+    "customer_id": "CUST-1023",
+    "account_type": "CURRENT",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-03-12"
+  },
+  {
+    "account_id": "ACC-100888",
+    "customer_id": "CUST-1024",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-02-26"
+  },
+  {
+    "account_id": "ACC-100925",
+    "customer_id": "CUST-1025",
+    "account_type": "SAVINGS",
+    "currency": "INR",
+    "status": "ACTIVE",
+    "created_at": "2025-08-05"
+  }
+]
