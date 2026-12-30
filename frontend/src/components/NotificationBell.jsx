@@ -80,8 +80,8 @@ export default function NotificationBell() {
             width: '340px',
             maxHeight: '400px',
             overflowY: 'auto',
-            background: '#fff',
-            border: '1px solid #e2e8f0',
+            background: '#FCFAF2',
+            border: '1px solid #DCD9C9',
             borderRadius: '12px',
             boxShadow: '0 12px 32px rgba(15, 23, 42, 0.14)',
             zIndex: 1000,
@@ -90,7 +90,7 @@ export default function NotificationBell() {
           <div
             style={{
               padding: '12px 14px',
-              borderBottom: '1px solid #f1f5f9',
+              borderBottom: '1px solid #EDEBE0',
               fontWeight: 600,
               fontSize: '13px',
               display: 'flex',
@@ -116,7 +116,7 @@ export default function NotificationBell() {
                   textAlign: 'left',
                   background: 'transparent',
                   border: 'none',
-                  borderBottom: '1px solid #f8fafc',
+                  borderBottom: '1px solid #EDEBE0',
                   padding: '12px 14px',
                   display: 'flex',
                   gap: '10px',
@@ -129,7 +129,7 @@ export default function NotificationBell() {
                   <ShieldAlert size={18} color="#ea580c" style={{ flexShrink: 0, marginTop: '2px' }} />
                 )}
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#23261B' }}>
                     {item.title}
                   </div>
                   <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
@@ -147,3 +147,4 @@ export default function NotificationBell() {
     </div>
   );
 }
+
