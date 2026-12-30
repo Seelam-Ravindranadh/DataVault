@@ -1,5 +1,6 @@
-import { Bell, ChevronDown, Menu, Search } from 'lucide-react';
+﻿import { ChevronDown, Menu, Search } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import NotificationBell from './NotificationBell';
 
 export default function Navbar({ onMenu }) {
   const { user, logout } = useAuth();
@@ -15,7 +16,7 @@ export default function Navbar({ onMenu }) {
         <kbd>⌘ K</kbd>
       </div>
       <div className="topbar-actions">
-        <button className="icon-button notification" aria-label="Notifications"><Bell size={19} /><span /></button>
+        <NotificationBell />
         <div className="profile-divider" />
         <div className="avatar">{name.charAt(0).toUpperCase()}</div>
         <div className="profile-copy">
