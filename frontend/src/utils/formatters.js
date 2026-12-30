@@ -1,12 +1,22 @@
-export function formatCurrency(value, currency = 'USD') {
+﻿export function formatCurrency(value, currency = 'INR') {
+  if (value === null || value === undefined || value === '') return '—';
   const number = Number(value);
   if (!Number.isFinite(number)) return '—';
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(number);
+
+  const code = (currency || 'INR').toUpperCase();
+  const locale = code === 'INR' ? 'en-IN' : 'en-US';
+
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: code,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(number);
 }
 
 export function formatNumber(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? new Intl.NumberFormat('en-US').format(number) : '—';
+  return Number.isFinite(number) ? new Intl.NumberFormat('en-IN').format(number) : '—';
 }
 
 export function formatDate(value) {
